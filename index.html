@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Expense Tracker</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="month-navigator">
+                <button id="prev-month-btn"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="current-month-display">----年 --月</h2>
+                <button id="next-month-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="total-summary">
+                <small>Monthly Total</small>
+                <div><span id="month-total">0</span> <span class="unit">JPY</span></div>
+            </div>
+
+            <!-- タブ切り替えボタン -->
+            <div class="tabs">
+                <button class="tab-btn active" data-target="view-calendar">
+                    <i class="fas fa-calendar-alt"></i> カレンダー & 記録
+                </button>
+                <button class="tab-btn" data-target="view-analysis">
+                    <i class="fas fa-chart-pie"></i> カテゴリー分析
+                </button>
+            </div>
+        </header>
+
+        <!-- ▼ ビュー1: カレンダーと入力（デフォルト表示） ▼ -->
+        <div id="view-calendar" class="view-section active">
+            <!-- 入力フォーム -->
+            <div class="panel form-panel">
+                <div class="input-group">
+                    <label>日付</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="input-group">
+                    <label>カテゴリー</label>
+                    <select id="category">
+                        <option value="食費"> 食費</option>
+                        <option value="交通費">交通費</option>
+                        <option value="日用品">日用品</option>
+                        <option value="娯楽"> 娯楽</option>
+                        <option value="交際費">交際費</option>
+                        <option value="家賃・光熱費">住居・光熱</option>
+                        <option value="衣服・美容">衣服・美容</option>
+                        <option value="医療費">医療費</option>
+                        <option value="その他">その他</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>金額</label>
+                    <input type="number" id="amount" placeholder="0" required>
+                </div>
+                <button id="add-btn">追加</button>
+            </div>
+
+            <div class="main-content">
+                <!-- カレンダー -->
+                <div class="panel calendar-panel">
+                    <div class="calendar-header">
+                        <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+                    </div>
+                    <div id="calendar-grid" class="calendar-grid">
+                        <!-- JSで生成 -->
+                    </div>
+                </div>
+
+                <!-- 履歴リスト -->
+                <div class="panel list-panel">
+                    <h3><i class="fas fa-list"></i> History</h3>
+                    <ul id="expense-list">
+                        <!-- JSで生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ▼ ビュー2: カテゴリー分析（初期は非表示） ▼ -->
+        <div id="view-analysis" class="view-section">
+            <div class="panel analysis-panel">
+                <h3><i class="fas fa-chart-bar"></i> カテゴリー別支出 (今月)</h3>
+                <div id="category-list" class="category-list">
+                    <!-- JSで生成 -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
